@@ -1,0 +1,21 @@
+{
+  "name": "tatrzanski-szlak-react",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Przewodnik po szlakach w Tatrach ze startem w Zakopanem – wersja React + Vite z automatycznym wdrażaniem przez GitHub Actions",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.2.0"
+  }
+}

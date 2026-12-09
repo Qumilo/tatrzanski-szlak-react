@@ -1,0 +1,87 @@
+/* ==========================================================================
+   1. ZMIENNE KOLORYSTYCZNE I RESET (MOTYW JASNY I CIEMNY)
+   ========================================================================== */
+:root {
+    --bg-main: #f7f9f8;
+    --bg-alt: #edf2ef;
+    --bg-card: #ffffff;
+    --text-main: #1b2722;
+    --text-muted: #4b5d54;
+    --primary: #1f5c3f;
+    --primary-hover: #15422d;
+    --accent: #e05a1b;
+    --backtrack: #2563eb;
+    --border-color: #d6e0da;
+    --shadow: 0 6px 20px rgba(20, 38, 29, 0.08);
+    --radius: 12px;
+    --transition: 0.25s ease;
+    --header-offset: 106px;
+}
+
+body.dark-mode {
+    --bg-main: #121815;
+    --bg-alt: #1a231e;
+    --bg-card: #212c26;
+    --text-main: #e9f0ec;
+    --text-muted: #a5b8ae;
+    --primary: #399668;
+    --primary-hover: #2d7a54;
+    --accent: #f97316;
+    --backtrack: #60a5fa;
+    --border-color: #2f3e36;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-top: var(--header-offset);
+    overflow-x: clip;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+section {
+    scroll-margin-top: var(--header-offset);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
