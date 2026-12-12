@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
+import GpsRoutesSection from './components/GpsRoutesSection.jsx';
+import TrailCatalog from './components/TrailCatalog.jsx';
+import LightboxModal from './components/LightboxModal.jsx';
 import Footer from './components/Footer.jsx';
 import ScrollTopButton from './components/ScrollTopButton.jsx';
 import {
@@ -10,6 +13,7 @@ import {
   SITE_BASE_LOCATION,
   SUN_SCHEDULE,
 } from './data/siteData.js';
+import { GPS_ROUTES, SIGNPOST_IMAGES, TRAILS } from './data/trailsData.js';
 
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
@@ -20,6 +24,17 @@ function App() {
     }
   });
 
+  const [favoriteTrailIds, setFavoriteTrailIds] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('tatry_favorites_v1'));
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
   useEffect(() => {
     document.body.classList.toggle('dark-mode', darkMode);
     try {
@@ -29,9 +44,59 @@ function App() {
     }
   }, [darkMode]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('tatry_favorites_v1', JSON.stringify(favoriteTrailIds));
+    } catch {
+      // Brak dostępu do localStorage
+    }
+  }, [favoriteTrailIds]);
+
+  const lightboxItems = useMemo(
+    () => [
+      ...GPS_ROUTES.map((r) => ({ id: r.id, image: r.image, alt: r.alt, caption: r.caption })),
+      ...SIGNPOST_IMAGES.map((s) => ({ id: s.id, image: s.image, alt: s.alt, caption: s.caption })),
+    ],
+    []
+  );
+
   const handleToggleTheme = () => {
     setDarkMode((prev) => !prev);
   };
+
+  const handleToggleFavorite = (trailId) => {
+    setFavoriteTrailIds((prev) =>
+      prev.includes(trailId) ? prev.filter((id) => id !== trailId) : [...prev, trailId]
+    );
+  };
+
+  const handleClearFavorites = () => {
+    setFavoriteTrailIds([]);
+  };
+
+  const handleOpenLightbox = useCallback(
+    (itemId) => {
+      const idx = lightboxItems.findIndex((item) => item.id === itemId);
+      if (idx !== -1) {
+        setLightboxIndex(idx);
+      }
+    },
+    [lightboxItems]
+  );
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxIndex(null);
+  }, []);
+
+  const handlePrevLightbox = useCallback(() => {
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev - 1 + lightboxItems.length) % lightboxItems.length
+    );
+  }, [lightboxItems.length]);
+
+  const handleNextLightbox = useCallback(() => {
+    setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % lightboxItems.length));
+  }, [lightboxItems.length]);
 
   return (
     <>
@@ -41,6 +106,7 @@ function App() {
         navLinks={NAV_LINKS}
         darkMode={darkMode}
         onToggleTheme={handleToggleTheme}
+        favoritesCount={favoriteTrailIds.length}
       />
 
       <main>
@@ -51,7 +117,28 @@ function App() {
           bgImage={HERO_CONTENT.bgImage}
           actions={HERO_CONTENT.actions}
         />
+
+        <GpsRoutesSection
+          routes={GPS_ROUTES}
+          signpostImages={SIGNPOST_IMAGES}
+          onOpenLightbox={handleOpenLightbox}
+        />
+
+        <TrailCatalog
+          trails={TRAILS}
+          favoriteIds={favoriteTrailIds}
+          onToggleFavorite={handleToggleFavorite}
+          onClearFavorites={handleClearFavorites}
+        />
       </main>
+
+      <LightboxModal
+        items={lightboxItems}
+        currentIndex={lightboxIndex}
+        onClose={handleCloseLightbox}
+        onPrev={handlePrevLightbox}
+        onNext={handleNextLightbox}
+      />
 
       <Footer
         brand={FOOTER_DATA.brand}
