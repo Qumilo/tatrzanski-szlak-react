@@ -729,6 +729,389 @@ a {
 }
 
 /* ==========================================================================
+   6. INTERAKTYWNA MAPA SZLAKÓW, WYKRYWANIE COFANIA I KREATOR TRASY
+   ========================================================================== */
+.preset-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: var(--bg-alt);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-preset {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-preset:hover {
+    background-color: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.planner-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.planner-controls {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.planner-hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 4px 0 12px;
+}
+
+.waypoint-search-wrap {
+    margin-bottom: 10px;
+}
+
+.waypoint-search-wrap input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: 0.88rem;
+}
+
+.waypoints-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 6px;
+    margin-bottom: 16px;
+}
+
+.waypoint-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    background-color: var(--bg-alt);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.87rem;
+    transition: border-color 0.2s ease;
+}
+
+.waypoint-item.selected {
+    border-color: var(--primary);
+    background-color: rgba(31, 92, 63, 0.09);
+}
+
+.waypoint-item-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.waypoint-order-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0 5px;
+}
+
+.pace-selector {
+    margin-bottom: 16px;
+}
+
+.pace-selector label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.pace-selector select {
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+.planner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.map-toolbar {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-map-tool {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 2px dashed var(--primary);
+    background-color: var(--bg-alt);
+    color: var(--text-main);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-map-tool.active {
+    background-color: var(--primary);
+    color: #ffffff;
+    border-style: solid;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.line-main {
+    display: inline-block;
+    width: 24px;
+    height: 4px;
+    background-color: var(--accent);
+    border-radius: 2px;
+}
+
+.line-back {
+    display: inline-block;
+    width: 24px;
+    height: 0;
+    border-top: 4px dashed var(--backtrack);
+}
+
+.line-custom {
+    display: inline-block;
+    width: 24px;
+    height: 0;
+    border-top: 3px dotted #16a34a;
+}
+
+.tatra-map {
+    width: 100%;
+    height: 440px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    z-index: 1;
+}
+
+.route-summary {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.route-path {
+    font-size: 0.92rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin: 6px 0 10px;
+}
+
+.route-backtrack-info {
+    font-size: 0.86rem;
+    background-color: rgba(37, 99, 235, 0.1);
+    color: var(--backtrack);
+    border-left: 3px solid var(--backtrack);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.sum-card {
+    background-color: var(--bg-alt);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.sum-card span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.sum-card strong {
+    font-size: 1.2rem;
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   7. LISTA EKWIPUNKU Z PASKIEM POSTĘPU
+   ========================================================================== */
+.checklist-box,
+.quiz-box {
+    max-width: 780px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.checklist-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+
+.counter-sep {
+    margin: 0 8px;
+    opacity: 0.4;
+}
+
+.gear-progress-track {
+    width: 100%;
+    height: 10px;
+    background-color: var(--bg-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.gear-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #399668);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.gear-presets-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.packing-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.packing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    background-color: var(--bg-alt);
+    border-radius: 8px;
+    gap: 12px;
+}
+
+.packing-item label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+.packing-item.checked span {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.remove-gear-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 6px;
+}
+
+.remove-gear-btn:hover {
+    color: #c92a2a;
+}
+
+.add-gear-form {
+    display: flex;
+    gap: 10px;
+}
+
+.add-gear-form input {
+    flex-grow: 1;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* ==========================================================================
    LIGHTBOX (PODGLĄD ZDJĘĆ)
    ========================================================================== */
 .lightbox {
@@ -848,6 +1231,7 @@ a {
     .trails-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+    .planner-grid,
     .signpost-box {
         grid-template-columns: 1fr;
     }
@@ -906,8 +1290,13 @@ a {
         grid-template-columns: 1fr;
     }
 
+    .summary-cards,
     .signpost-images {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .add-gear-form {
+        flex-direction: column;
     }
 
     .sort-box {

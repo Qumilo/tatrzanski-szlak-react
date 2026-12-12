@@ -3,6 +3,8 @@ import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import GpsRoutesSection from './components/GpsRoutesSection.jsx';
 import TrailCatalog from './components/TrailCatalog.jsx';
+import RoutePlanner from './components/RoutePlanner.jsx';
+import PackingChecklist from './components/PackingChecklist.jsx';
 import LightboxModal from './components/LightboxModal.jsx';
 import Footer from './components/Footer.jsx';
 import ScrollTopButton from './components/ScrollTopButton.jsx';
@@ -14,6 +16,7 @@ import {
   SUN_SCHEDULE,
 } from './data/siteData.js';
 import { GPS_ROUTES, SIGNPOST_IMAGES, TRAILS } from './data/trailsData.js';
+import { DEFAULT_GEAR_ITEMS, GEAR_PRESETS } from './data/gearData.js';
 
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
@@ -130,6 +133,10 @@ function App() {
           onToggleFavorite={handleToggleFavorite}
           onClearFavorites={handleClearFavorites}
         />
+
+        <RoutePlanner />
+
+        <PackingChecklist defaultItems={DEFAULT_GEAR_ITEMS} presets={GEAR_PRESETS} />
       </main>
 
       <LightboxModal
