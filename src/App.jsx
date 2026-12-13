@@ -5,6 +5,10 @@ import GpsRoutesSection from './components/GpsRoutesSection.jsx';
 import TrailCatalog from './components/TrailCatalog.jsx';
 import RoutePlanner from './components/RoutePlanner.jsx';
 import PackingChecklist from './components/PackingChecklist.jsx';
+import GallerySection from './components/GallerySection.jsx';
+import QuizSection from './components/QuizSection.jsx';
+import FaqSection from './components/FaqSection.jsx';
+import ReportsSection from './components/ReportsSection.jsx';
 import LightboxModal from './components/LightboxModal.jsx';
 import Footer from './components/Footer.jsx';
 import ScrollTopButton from './components/ScrollTopButton.jsx';
@@ -17,6 +21,14 @@ import {
 } from './data/siteData.js';
 import { GPS_ROUTES, SIGNPOST_IMAGES, TRAILS } from './data/trailsData.js';
 import { DEFAULT_GEAR_ITEMS, GEAR_PRESETS } from './data/gearData.js';
+import { GALLERY_IMAGES, GALLERY_STAGES } from './data/galleryData.js';
+import { QUIZ_QUESTIONS } from './data/quizData.js';
+import {
+  CONDITION_OPTIONS,
+  FAQ_ITEMS,
+  INITIAL_REPORTS,
+  REPORT_TRAIL_OPTIONS,
+} from './data/faqData.js';
 
 function App() {
   const [darkMode, setDarkMode] = useState(() => {
@@ -58,7 +70,18 @@ function App() {
   const lightboxItems = useMemo(
     () => [
       ...GPS_ROUTES.map((r) => ({ id: r.id, image: r.image, alt: r.alt, caption: r.caption })),
-      ...SIGNPOST_IMAGES.map((s) => ({ id: s.id, image: s.image, alt: s.alt, caption: s.caption })),
+      ...SIGNPOST_IMAGES.map((s) => ({
+        id: s.id,
+        image: s.image,
+        alt: s.alt,
+        caption: s.caption,
+      })),
+      ...GALLERY_IMAGES.map((g) => ({
+        id: g.id,
+        image: g.image,
+        alt: g.alt,
+        caption: g.caption,
+      })),
     ],
     []
   );
@@ -137,6 +160,22 @@ function App() {
         <RoutePlanner />
 
         <PackingChecklist defaultItems={DEFAULT_GEAR_ITEMS} presets={GEAR_PRESETS} />
+
+        <GallerySection
+          images={GALLERY_IMAGES}
+          stages={GALLERY_STAGES}
+          onOpenLightbox={handleOpenLightbox}
+        />
+
+        <QuizSection questions={QUIZ_QUESTIONS} />
+
+        <FaqSection items={FAQ_ITEMS} />
+
+        <ReportsSection
+          initialReports={INITIAL_REPORTS}
+          trailOptions={REPORT_TRAIL_OPTIONS}
+          conditionOptions={CONDITION_OPTIONS}
+        />
       </main>
 
       <LightboxModal
